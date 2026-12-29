@@ -17,15 +17,16 @@ try {
         Connect-VIServer -Server $Server -ErrorAction Stop | Out-Null
     }
 
-    $report = Get-VM | Select-Object \
-        Name,
-        @{Name = 'PowerState'; Expression = { $_.PowerState }},
-        @{Name = 'NumCPU'; Expression = { $_.NumCpu }},
-        @{Name = 'MemoryGB'; Expression = { [math]::Round($_.MemoryGB, 2) }},
-        @{Name = 'GuestOS'; Expression = { $_.Guest }},
-        @{Name = 'VMHost'; Expression = { $_.VMHost.Name }},
-        @{Name = 'Datastore'; Expression = { (@($_.DatastoreIdList | ForEach-Object { (Get-Datastore -Id $_).Name }) -join ', ') }},
-        Folder
+    $report = Get-VM | Select-Object -Property @(
+        'Name'
+        @{Name = 'PowerState'; Expression = { $_.PowerState }}
+        @{Name = 'NumCPU'; Expression = { $_.NumCpu }}
+        @{Name = 'MemoryGB'; Expression = { [math]::Round($_.MemoryGB, 2) }}
+        @{Name = 'GuestOS'; Expression = { $_.Guest }}
+        @{Name = 'VMHost'; Expression = { $_.VMHost.Name }}
+        @{Name = 'Datastore'; Expression = { (@($_.DatastoreIdList | ForEach-Object { (Get-Datastore -Id $_).Name }) -join ', ') }}
+        'Folder'
+    )
 
     $report | Format-Table -AutoSize
 
