@@ -247,7 +247,7 @@ function Resolve-VmNotesUpdate {
             if ([string]::IsNullOrWhiteSpace($trimmedLine)) {
                 break
             }
-            if ($trimmedLine -match '^(?i)(CHG|RFC|INC|SR|CRQ|WO|REQ|TASK|PRB|RITM)-') {
+            if ($trimmedLine -match '^(?i)(CHG|SR|CRQ|WO|REQ|TASK|)-') {
                 break
             }
             $blockEndIdx = $i
