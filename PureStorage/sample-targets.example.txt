@@ -1,0 +1,31 @@
+# =============================================================================
+# Contoh file input bulk target volume - Pure Storage Volume Snapshot Tool
+# =============================================================================
+# Aturan parsing:
+#   - 1 nama volume per baris  -> memakai endpoint aktif (atau default endpoint).
+#   - Baris kosong diabaikan.
+#   - Baris komentar (diawali '#') diabaikan.
+#   - Spasi di awal/akhir baris dibuang otomatis (.Trim()).
+#   - Duplikat (endpoint + volume sama) dibersihkan otomatis oleh script.
+#   - Format lintas endpoint: AliasEndpoint:NamaVolume  (atau AliasEndpoint;NamaVolume)
+#     Contoh: pa-alpha-02:vm-app-02
+#     AliasEndpoint HARUS terdaftar di config/endpoints.json, jika tidak
+#     baris tersebut ditandai PreCheckStatus = InvalidEndpoint.
+# =============================================================================
+
+# --- Baris tanpa alias: memakai endpoint yang dipilih / default endpoint ---
+vm-app-01
+vm-db-01
+vm-file-01
+
+# --- Baris lintas endpoint (alias dari endpoints.json) ---
+pa-alpha-02:vm-app-02
+pa-alpha-02;vm-db-02
+pa-beta-01:vm-test-01
+
+# --- Duplikat (akan dibersihkan, jumlah duplikat ditampilkan) ---
+vm-app-01
+pa-alpha-02:vm-app-02
+
+# --- Baris typo / contoh volume bermasalah (pre-check akan menandai NotFound) ---
+vm-app-01-typo

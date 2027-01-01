@@ -1,0 +1,52 @@
+{
+  "logDirectory": "./logs",
+  "logFormat": "both",
+  "maxLogSizeMB": 10,
+  "retentionDays": 60,
+  "compressArchive": true,
+  "ticketPattern": "^[A-Z]{3}-\\d{4}-\\d{6}$",
+  "tcpTimeoutMs": 3000,
+  "httpTimeout": 60,
+  "endpoints": [
+    {
+      "alias": "pa-alpha-01",
+      "environment": "Production",
+      "endpoint": "flasharray-alpha-01.example.com",
+      "description": "FlashArray //X70 - Site A (contoh dummy)",
+      "ignoreCertificateError": true,
+      "tokenRef": "PURE_TOKEN_ALPHA01"
+    },
+    {
+      "alias": "pa-alpha-02",
+      "environment": "Production",
+      "endpoint": "flasharray-alpha-02.example.com",
+      "description": "FlashArray //X50 - Site A (contoh dummy)",
+      "ignoreCertificateError": true,
+      "tokenRef": "PURE_TOKEN_ALPHA02"
+    },
+    {
+      "alias": "pa-beta-01",
+      "environment": "Staging",
+      "endpoint": "flasharray-beta-01.example.com",
+      "description": "FlashArray //C60 - Site B (contoh dummy)",
+      "ignoreCertificateError": false,
+      "tokenRef": "PURE_TOKEN_BETA01"
+    },
+    {
+      "alias": "pa-gamma-01",
+      "environment": "Development",
+      "endpoint": "flasharray-gamma-01.example.com",
+      "description": "FlashArray //X20 - Lab (contoh dummy)",
+      "ignoreCertificateError": true,
+      "tokenRef": "PURE_TOKEN_GAMMA01"
+    },
+    {
+      "alias": "pa-dr-01",
+      "environment": "DR",
+      "endpoint": "flasharray-dr-01.example.com",
+      "description": "FlashArray //X70 - Remote/DR (contoh dummy)",
+      "ignoreCertificateError": true,
+      "tokenRef": "PURE_TOKEN_DR01"
+    }
+  ]
+}

@@ -30,7 +30,7 @@ Set-ExecutionPolicy -Scope Process RemoteSigned
 
 - **[VMware](./VMware/README.md)** - VMware vSphere dan PowerCLI
 - **[NetApp](./NetApp/README.md)** - ONTAP dan NetApp PowerShell Toolkit
-- **[Pure Storage](./PureStorage/README.md)** - Pure Storage FlashArray REST API
+- **[Pure Storage](./PureStorage/README.md)** - Pure Storage FlashArray REST API v2 (PowerShell 7 + `PureStoragePowerShellSDK2`), termasuk tool snapshot volume harian
 - **[HPE](./HPE/README.md)** - HPE iLO dan ProLiant
 
 ## Praktik keamanan
